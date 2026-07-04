@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Siddharth, Computational Materials Science</title>
+<meta name="description" content="Siddharth, a computational materials scientist working across DFT, molecular dynamics and machine learning for materials.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:   #f6f5f0;
+    --paper2:  #efeee7;
+    --ink:     #191a17;
+    --ink2:    #4a4b44;
+    --ink3:    #7a7b71;
+    --line:    #dcdad0;
+    --accent:  #3b5a63;
+    --accent2: #b08850;
+    --white:   #fffefb;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  ::selection{background:var(--accent);color:var(--white);}
+
+  a{color:inherit;}
+  a:focus-visible, button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
+
+  .wrap{
+    max-width:760px;
+    margin:0 auto;
+    padding:0 28px;
+  }
+
+  h1,h2,h3{
+    font-family:'Newsreader',serif;
+    font-weight:500;
+    letter-spacing:-0.01em;
+  }
+
+  .mono{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.78rem;
+    letter-spacing:0.02em;
+  }
+
+  /* ── NAV ── */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(246,245,240,0.86);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.wrap{
+    display:flex;align-items:center;justify-content:space-between;
+    height:56px;
+  }
+  .mark{
+    font-family:'IBM Plex Mono',monospace;
+    font-weight:500;
+    font-size:0.85rem;
+    color:var(--ink);
+    text-decoration:none;
+    display:flex;align-items:center;gap:8px;
+  }
+  .mark .dot{
+    width:6px;height:6px;border-radius:50%;
+    background:var(--accent);
+    display:inline-block;
+  }
+  .navlinks{display:flex;gap:26px;}
+  .navlinks a{
+    font-size:0.82rem;color:var(--ink2);text-decoration:none;
+    font-family:'IBM Plex Mono',monospace;
+    transition:color .15s;
+  }
+  .navlinks a:hover{color:var(--accent);}
+
+  @media(max-width:560px){
+    .navlinks{gap:16px;}
+    .navlinks span.hide-mobile{display:none;}
+  }
+
+  /* ── HERO ── */
+  .hero{
+    padding:96px 0 72px;
+    position:relative;
+  }
+  .hero .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.78rem;
+    color:var(--accent);
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    margin-bottom:22px;
+    display:block;
+  }
+  .hero h1{
+    font-size:clamp(2.3rem, 5.5vw, 3.4rem);
+    line-height:1.08;
+    max-width:11ch;
+    margin-bottom:22px;
+  }
+  .hero .lede{
+    font-size:1.08rem;
+    color:var(--ink2);
+    max-width:46ch;
+    margin-bottom:28px;
+  }
+  .hero .position{
+    font-size:0.92rem;
+    color:var(--ink3);
+    border-left:2px solid var(--accent);
+    padding-left:14px;
+    max-width:42ch;
+  }
+  .hero .position b{color:var(--ink);font-weight:500;}
+
+  /* lattice signature svg */
+  .lattice{
+    position:absolute;
+    top:40px; right:-40px;
+    width:280px; height:280px;
+    opacity:0.9;
+    pointer-events:none;
+  }
+  @media(max-width:800px){ .lattice{display:none;} }
+  .lattice line{stroke:var(--line);stroke-width:1;}
+  .lattice circle{fill:var(--paper);stroke:var(--accent);stroke-width:1.3;}
+  .lattice .node-hot{fill:var(--accent2);stroke:var(--accent2);}
+  .lattice .pulse{
+    fill:var(--accent2);
+    animation:travel 4.5s linear infinite;
+  }
+  @keyframes travel{
+    0%{opacity:0;}
+    8%{opacity:1;}
+    92%{opacity:1;}
+    100%{opacity:0;}
+  }
+
+  /* ── SECTIONS ── */
+  section{
+    padding:56px 0;
+    border-top:1px solid var(--line);
+  }
+  section .kicker{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.78rem;
+    color:var(--ink3);
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    margin-bottom:18px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  section .kicker::after{
+    content:'';
+    flex:1;
+    height:1px;
+    background:var(--line);
+  }
+  section h2{
+    font-size:1.5rem;
+    margin-bottom:20px;
+  }
+  section p{color:var(--ink2);max-width:60ch;}
+  section p + p{margin-top:14px;}
+
+  /* ── TIMELINE (real chronology → dates carry meaning) ── */
+  .timeline{margin-top:8px;}
+  .tl-item{
+    display:grid;
+    grid-template-columns:92px 1fr;
+    gap:20px;
+    padding:20px 0;
+    border-top:1px solid var(--line);
+  }
+  .tl-item:first-child{border-top:none;}
+  .tl-date{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.78rem;
+    color:var(--ink3);
+    padding-top:3px;
+  }
+  .tl-date .current{color:var(--accent);font-weight:500;}
+  .tl-body h3{
+    font-size:1.05rem;
+    font-weight:500;
+    margin-bottom:4px;
+  }
+  .tl-body .inst{
+    font-size:0.88rem;color:var(--ink3);margin-bottom:8px;
+  }
+  .tl-body p{font-size:0.92rem;color:var(--ink2);}
+
+  /* ── ELEMENT CHIPS (periodic-tile motif, real content) ── */
+  .elements{
+    display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;
+  }
+  .elchip{
+    width:60px;height:60px;
+    border:1px solid var(--line);
+    background:var(--white);
+    display:flex;flex-direction:column;
+    align-items:center;justify-content:center;
+    font-family:'IBM Plex Mono',monospace;
+    transition:border-color .15s, transform .15s;
+    cursor:default;
+    position:relative;
+  }
+  .elchip:hover{border-color:var(--accent);transform:translateY(-2px);}
+  .elchip .sym{font-size:1.1rem;font-weight:500;}
+  .elchip .num{font-size:0.55rem;color:var(--ink3);position:absolute;top:4px;left:5px;}
+  .elchip .note{
+    position:absolute;
+    bottom:-30px;left:50%;
+    transform:translateX(-50%);
+    white-space:nowrap;
+    font-size:0.68rem;
+    color:var(--ink3);
+    font-family:'Inter',sans-serif;
+    opacity:0;
+    transition:opacity .15s;
+    pointer-events:none;
+  }
+  .elchip:hover .note{opacity:1;}
+
+  /* ── TOOLS ── */
+  .tools{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px 24px;
+    margin-top:8px;
+  }
+  @media(max-width:560px){.tools{grid-template-columns:1fr;}}
+  .tool-row{
+    display:flex;justify-content:space-between;align-items:baseline;
+    padding:10px 0;border-bottom:1px solid var(--line);
+    font-size:0.92rem;
+  }
+  .tool-row .t-name{color:var(--ink);}
+  .tool-row .t-type{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.72rem;color:var(--ink3);
+  }
+
+  /* ── PUBLICATIONS ── */
+  .pub{
+    padding:16px 0;border-top:1px solid var(--line);
+  }
+  .pub:first-child{border-top:none;}
+  .pub .p-title{font-size:0.98rem;color:var(--ink);margin-bottom:4px;}
+  .pub .p-meta{font-size:0.82rem;color:var(--ink3);}
+  .pub .p-status{
+    display:inline-block;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.68rem;
+    color:var(--accent);
+    border:1px solid var(--accent);
+    padding:2px 7px;
+    margin-top:8px;
+  }
+  .pub .p-status.prep{
+    color:var(--ink3);
+    border-color:var(--line);
+  }
+
+  /* ── CONTACT ── */
+  .links{
+    display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:20px;
+  }
+  .links a{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.85rem;
+    text-decoration:none;
+    color:var(--ink);
+    border-bottom:1px solid var(--ink);
+    padding-bottom:2px;
+    transition:color .15s, border-color .15s;
+  }
+  .links a:hover{color:var(--accent);border-color:var(--accent);}
+
+  footer{
+    padding:36px 0 56px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.74rem;
+    color:var(--ink3);
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .lattice .pulse{animation:none;opacity:0.9;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <a href="#top" class="mark"><span class="dot"></span>SIDDHARTH</a>
+    <div class="navlinks">
+      <a href="#research">Research</a>
+      <a href="#elements" class="hide-mobile">Materials</a>
+      <a href="#tools" class="hide-mobile">Methods</a>
+      <a href="#publications">Publications</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+
+  <section class="hero" style="border-top:none;">
+    <div class="wrap" style="position:relative;">
+      <svg class="lattice" viewBox="0 0 280 280">
+        <!-- lattice edges -->
+        <line x1="40" y1="60" x2="120" y2="30"></line>
+        <line x1="120" y1="30" x2="210" y2="55"></line>
+        <line x1="40" y1="60" x2="55" y2="150"></line>
+        <line x1="120" y1="30" x2="130" y2="130"></line>
+        <line x1="210" y1="55" x2="220" y2="145"></line>
+        <line x1="55" y1="150" x2="130" y2="130"></line>
+        <line x1="130" y1="130" x2="220" y2="145"></line>
+        <line x1="55" y1="150" x2="70" y2="235"></line>
+        <line x1="130" y1="130" x2="150" y2="230"></line>
+        <line x1="220" y1="145" x2="230" y2="230"></line>
+        <line x1="70" y1="235" x2="150" y2="230"></line>
+        <line x1="150" y1="230" x2="230" y2="230"></line>
+        <!-- nodes -->
+        <circle cx="40" cy="60" r="4"></circle>
+        <circle cx="120" cy="30" r="4" class="node-hot"></circle>
+        <circle cx="210" cy="55" r="4"></circle>
+        <circle cx="55" cy="150" r="4"></circle>
+        <circle cx="130" cy="130" r="4"></circle>
+        <circle cx="220" cy="145" r="4"></circle>
+        <circle cx="70" cy="235" r="4"></circle>
+        <circle cx="150" cy="230" r="4"></circle>
+        <circle cx="230" cy="230" r="4"></circle>
+        <!-- traveling pulses: heat -> voltage, thermoelectric nod -->
+        <circle class="pulse" r="3" style="animation-delay:0s;">
+          <animateMotion dur="4.5s" repeatCount="indefinite" path="M120,30 L130,130 L150,230"></animateMotion>
+        </circle>
+        <circle class="pulse" r="3" style="animation-delay:1.5s;">
+          <animateMotion dur="4.5s" repeatCount="indefinite" path="M120,30 L55,150 L70,235"></animateMotion>
+        </circle>
+        <circle class="pulse" r="3" style="animation-delay:3s;">
+          <animateMotion dur="4.5s" repeatCount="indefinite" path="M120,30 L210,55 L220,145 L230,230"></animateMotion>
+        </circle>
+      </svg>
+
+      <span class="eyebrow">Computational Materials Science</span>
+      <h1>Siddharth</h1>
+      <p class="lede">Computational materials scientist working with density functional theory, ab initio molecular dynamics, and Boltzmann transport theory. Research background across five groups and six projects, spanning low-dimensional materials, transition-metal catalysis, thermoelectric half-Heuslers, and substituted boranes.</p>
+      <p class="position">Incoming Project Associate in <b>Prof. Koushik Pal's group</b>, Department of Physics, IIT Kanpur, focus on thermoelectric materials.</p>
+      <p class="mono" style="color:var(--ink3); margin-top:22px;">5 research groups &nbsp;·&nbsp; 6 projects</p>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="kicker">About</div>
+      <p>My work is in quantum chemistry and materials physics: plane-wave and localized-basis DFT, ab initio molecular dynamics, and Boltzmann transport theory (BoltzTraP2), applied to real material systems rather than idealized models.</p>
+      <p>Across five research groups I have worked on six projects: 2D Au-Ag bimetallic alloys, CNT-encapsulated halide perovskite nanowires, transition-metal pincer complex catalysis, half-Heusler thermoelectrics, and substituted icosahedral boranes. The methods and codes are largely consistent across these projects (DFT, AIMD, transport theory), while the material system and research question have changed each time.</p>
+    </div>
+  </section>
+
+  <section id="research">
+    <div class="wrap">
+      <div class="kicker">Research timeline</div>
+      <h2>Five groups, six projects, one thread</h2>
+      <div class="timeline">
+
+        <div class="tl-item">
+          <div class="tl-date"><span class="current">incoming</span></div>
+          <div class="tl-body">
+            <h3>Thermoelectric materials</h3>
+            <div class="inst">IIT Kanpur · Prof. Koushik Pal</div>
+            <p>Incoming Project Associate position. Onboarding work so far has involved reproducing results from two published thermoelectric dataset papers.</p>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-date">Jul 2025,<br>Dec 2025</div>
+          <div class="tl-body">
+            <h3>Structure and electronic properties of 2D Au-Ag alloys</h3>
+            <div class="inst">IIT Delhi · Project Fellow · Prof. Nirat Ray</div>
+            <p>Ran vc-relax, SCF, and NSCF calculations to optimize structure and electronic states of 2D Au-Ag monolayers in the HCP phase, then used ab-initio molecular dynamics at 300 K and 1500 K to check thermal stability and atomic-scale dynamics. Tools: Quantum ESPRESSO (cp.x), XCrySDen, Bash.</p>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-date">Jul 2025,<br>Dec 2025</div>
+          <div class="tl-body">
+            <h3>CNT-encapsulated 1D halide perovskites</h3>
+            <div class="inst">IIT Delhi · Project Fellow · Prof. Nirat Ray</div>
+            <p>DFT simulations of Cs<sub>4</sub>PbI<sub>5</sub> confined inside carbon nanotubes with B/N doping, looking at how that changes stability and electronic structure, plus spin-orbit coupling calculations on CsPbI<sub>3</sub> and Cs<sub>4</sub>PbI<sub>5</sub> nanowires. Tools: Quantum ESPRESSO (pw.x, projwfc.x, bands.x), XCrySDen, Bash.</p>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-date">Oct 2024,<br>Dec 2024</div>
+          <div class="tl-body">
+            <h3>Transition-metal pincer complexes for dehydrogenation</h3>
+            <div class="inst">Ashoka University · DST Research Fellow · Prof. Vidya Avasare</div>
+            <p>Mechanistic DFT studies on hydrogen production from methanol and formic acid dehydrogenation, using Fe-based pincer complexes, and evaluating the thermodynamic stability and electronic properties of the proposed catalysts. Tools: Gaussian, VASP, Origin.</p>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-date">Jan 2023,<br>May 2023</div>
+          <div class="tl-body">
+            <h3>Structure and thermoelectric properties of half-Heusler CoTiSb</h3>
+            <div class="inst">IIT Roorkee · M.Sc. Thesis · Prof. Hem C. Kandpal</div>
+            <p>My master's thesis: electronic structure and thermoelectric behavior of half-Heusler CoTiSb using DFT (VASP) combined with Boltzmann transport theory (BoltzTraP2), looking at how pressure, doping, and temperature affect carrier transport and the figure of merit (zT). This is the domain grounding I now bring to dataset-scale thermoelectric work. Tools: VASP, BoltzTraP2, VESTA, Origin.</p>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-date">Jun 2022,<br>Aug 2022</div>
+          <div class="tl-body">
+            <h3>Stability of icosahedral boranes substituted with Si, Ge, and Sn</h3>
+            <div class="inst">IISc Bangalore · Summer Research Intern · Prof. E.D. Jemmis</div>
+            <p>DFT electronic structure calculations to evaluate the relative stability of icosahedral borane clusters after site-specific substitution with Si, Ge, and Sn, using overlap integral analysis to quantify bonding and electronic delocalization. My first real introduction to first-principles methods. Tools: Gaussian, Origin, Python, shell scripting.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="elements">
+    <div class="wrap">
+      <div class="kicker">Materials &amp; elements</div>
+      <h2>Elements across projects</h2>
+      <p style="margin-bottom:20px;">A working periodic table of the elements that have shown up in my calculations. Hover for the project.</p>
+      <div class="elements">
+        <div class="elchip"><span class="num">5</span><span class="sym">B</span><span class="note">Substituted boranes</span></div>
+        <div class="elchip"><span class="num">7</span><span class="sym">N</span><span class="note">N-doped nanotubes</span></div>
+        <div class="elchip"><span class="num">14</span><span class="sym">Si</span><span class="note">Substituted boranes</span></div>
+        <div class="elchip"><span class="num">26</span><span class="sym">Fe</span><span class="note">Pincer catalysis</span></div>
+        <div class="elchip"><span class="num">22</span><span class="sym">Ti</span><span class="note">Half-Heusler CoTiSb</span></div>
+        <div class="elchip"><span class="num">27</span><span class="sym">Co</span><span class="note">Half-Heusler CoTiSb</span></div>
+        <div class="elchip"><span class="num">32</span><span class="sym">Ge</span><span class="note">Substituted boranes</span></div>
+        <div class="elchip"><span class="num">47</span><span class="sym">Ag</span><span class="note">2D bimetallic alloys</span></div>
+        <div class="elchip"><span class="num">50</span><span class="sym">Sn</span><span class="note">Substituted boranes</span></div>
+        <div class="elchip"><span class="num">51</span><span class="sym">Sb</span><span class="note">Half-Heusler CoTiSb</span></div>
+        <div class="elchip"><span class="num">53</span><span class="sym">I</span><span class="note">Halide perovskites</span></div>
+        <div class="elchip"><span class="num">55</span><span class="sym">Cs</span><span class="note">Halide perovskites</span></div>
+        <div class="elchip"><span class="num">79</span><span class="sym">Au</span><span class="note">2D bimetallic alloys</span></div>
+        <div class="elchip"><span class="num">82</span><span class="sym">Pb</span><span class="note">Halide perovskites</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tools">
+    <div class="wrap">
+      <div class="kicker">Methods &amp; tools</div>
+      <h2>Toolkit</h2>
+      <div class="tools">
+        <div class="tool-row"><span class="t-name">VASP</span><span class="t-type">plane-wave DFT</span></div>
+        <div class="tool-row"><span class="t-name">Quantum ESPRESSO</span><span class="t-type">plane-wave DFT, MD</span></div>
+        <div class="tool-row"><span class="t-name">Gaussian</span><span class="t-type">localized-basis DFT</span></div>
+        <div class="tool-row"><span class="t-name">BoltzTraP2</span><span class="t-type">Boltzmann transport</span></div>
+        <div class="tool-row"><span class="t-name">AIMD</span><span class="t-type">molecular dynamics</span></div>
+        <div class="tool-row"><span class="t-name">VESTA / XCrySDen</span><span class="t-type">structure &amp; visualization</span></div>
+        <div class="tool-row"><span class="t-name">Python</span><span class="t-type">NumPy, pandas, matplotlib</span></div>
+        <div class="tool-row"><span class="t-name">Bash / Linux HPC</span><span class="t-type">job automation</span></div>
+        <div class="tool-row"><span class="t-name">Git &amp; Jupyter</span><span class="t-type">reproducible research</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="publications">
+    <div class="wrap">
+      <div class="kicker">Publications</div>
+      <h2>Papers</h2>
+      <div class="pub">
+        <div class="p-title">Interface-driven modulation of structure and electronic properties in CNT-encapsulated CsPbI<sub>3</sub> and Cs<sub>4</sub>PbI<sub>5</sub> 1D perovskites</div>
+        <div class="p-meta">M. Godara, S. Shome, S.S. Birwal, N. Ray</div>
+        <span class="p-status">Accepted</span>
+      </div>
+      <div class="pub">
+        <div class="p-title">Probing the structure and electronic properties of novel two-dimensional Au-Ag alloys</div>
+        <div class="p-meta">K. Yadav, S. Shome, S.S. Birwal, N. Ray</div>
+        <span class="p-status prep">Manuscript under preparation</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="kicker">Get in touch</div>
+      <h2>Contact &amp; profiles</h2>
+      <p>For research inquiries or collaboration, reach out by email or through the links below.</p>
+      <div class="links">
+        <a href="mailto:siddharthb610@gmail.com">Email</a>
+        <a href="https://orcid.org/0009-0000-3407-7290" target="_blank" rel="noopener">ORCID</a>
+        <a href="https://scholar.google.com/citations?user=OtJ4H5UAAAAJ" target="_blank" rel="noopener">Google Scholar</a>
+        <a href="https://github.com/Siddharthb6" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">Siddharth · Sonipat, Haryana, India</div>
+</footer>
+
+</body>
+</html>
