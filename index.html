@@ -127,29 +127,6 @@
   }
   .hero .position b{color:var(--ink);font-weight:500;}
 
-  /* lattice signature svg */
-  .lattice{
-    position:absolute;
-    top:40px; right:-40px;
-    width:280px; height:280px;
-    opacity:0.9;
-    pointer-events:none;
-  }
-  @media(max-width:800px){ .lattice{display:none;} }
-  .lattice line{stroke:var(--line);stroke-width:1;}
-  .lattice circle{fill:var(--paper);stroke:var(--accent);stroke-width:1.3;}
-  .lattice .node-hot{fill:var(--accent2);stroke:var(--accent2);}
-  .lattice .pulse{
-    fill:var(--accent2);
-    animation:travel 4.5s linear infinite;
-  }
-  @keyframes travel{
-    0%{opacity:0;}
-    8%{opacity:1;}
-    92%{opacity:1;}
-    100%{opacity:0;}
-  }
-
   /* ── SECTIONS ── */
   section{
     padding:56px 0;
@@ -300,9 +277,6 @@
     color:var(--ink3);
   }
 
-  @media (prefers-reduced-motion: reduce){
-    .lattice .pulse{animation:none;opacity:0.9;}
-  }
 </style>
 </head>
 <body>
@@ -324,46 +298,10 @@
 
   <section class="hero" style="border-top:none;">
     <div class="wrap" style="position:relative;">
-      <svg class="lattice" viewBox="0 0 280 280">
-        <!-- lattice edges -->
-        <line x1="40" y1="60" x2="120" y2="30"></line>
-        <line x1="120" y1="30" x2="210" y2="55"></line>
-        <line x1="40" y1="60" x2="55" y2="150"></line>
-        <line x1="120" y1="30" x2="130" y2="130"></line>
-        <line x1="210" y1="55" x2="220" y2="145"></line>
-        <line x1="55" y1="150" x2="130" y2="130"></line>
-        <line x1="130" y1="130" x2="220" y2="145"></line>
-        <line x1="55" y1="150" x2="70" y2="235"></line>
-        <line x1="130" y1="130" x2="150" y2="230"></line>
-        <line x1="220" y1="145" x2="230" y2="230"></line>
-        <line x1="70" y1="235" x2="150" y2="230"></line>
-        <line x1="150" y1="230" x2="230" y2="230"></line>
-        <!-- nodes -->
-        <circle cx="40" cy="60" r="4"></circle>
-        <circle cx="120" cy="30" r="4" class="node-hot"></circle>
-        <circle cx="210" cy="55" r="4"></circle>
-        <circle cx="55" cy="150" r="4"></circle>
-        <circle cx="130" cy="130" r="4"></circle>
-        <circle cx="220" cy="145" r="4"></circle>
-        <circle cx="70" cy="235" r="4"></circle>
-        <circle cx="150" cy="230" r="4"></circle>
-        <circle cx="230" cy="230" r="4"></circle>
-        <!-- traveling pulses: heat -> voltage, thermoelectric nod -->
-        <circle class="pulse" r="3" style="animation-delay:0s;">
-          <animateMotion dur="4.5s" repeatCount="indefinite" path="M120,30 L130,130 L150,230"></animateMotion>
-        </circle>
-        <circle class="pulse" r="3" style="animation-delay:1.5s;">
-          <animateMotion dur="4.5s" repeatCount="indefinite" path="M120,30 L55,150 L70,235"></animateMotion>
-        </circle>
-        <circle class="pulse" r="3" style="animation-delay:3s;">
-          <animateMotion dur="4.5s" repeatCount="indefinite" path="M120,30 L210,55 L220,145 L230,230"></animateMotion>
-        </circle>
-      </svg>
-
       <span class="eyebrow">Computational Materials Science</span>
       <h1>Siddharth</h1>
       <p class="lede">Computational materials scientist working with density functional theory, ab initio molecular dynamics, and Boltzmann transport theory. Research background across five groups and six projects, spanning low-dimensional materials, transition-metal catalysis, thermoelectric half-Heuslers, and substituted boranes.</p>
-      <p class="position">Incoming Project Associate in <b>Prof. Koushik Pal's group</b>, Department of Physics, IIT Kanpur, focus on thermoelectric materials.</p>
+      <p class="position">Project Associate in <b>Prof. Koushik Pal's group</b>, Department of Physics, IIT Kanpur, working on thermoelectric materials.</p>
       <p class="mono" style="color:var(--ink3); margin-top:22px;">5 research groups &nbsp;·&nbsp; 6 projects</p>
     </div>
   </section>
@@ -383,11 +321,11 @@
       <div class="timeline">
 
         <div class="tl-item">
-          <div class="tl-date"><span class="current">incoming</span></div>
+          <div class="tl-date"><span class="current">current</span></div>
           <div class="tl-body">
             <h3>Thermoelectric materials</h3>
             <div class="inst">IIT Kanpur · Prof. Koushik Pal</div>
-            <p>Incoming Project Associate position. Onboarding work so far has involved reproducing results from two published thermoelectric dataset papers.</p>
+            <p>Project Associate position, working on thermoelectric materials and building ML-ready datasets for materials discovery.</p>
           </div>
         </div>
 
